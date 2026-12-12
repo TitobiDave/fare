@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f2">
+    <meta name="description" content="Set and manage your driver fare, simply.">
+    <title>Gophers</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main id="app">
+      <section class="auth-shell" id="auth-view" aria-labelledby="auth-title">
+        <div class="auth-art">
+          <a class="brand brand-light" href="index.html" aria-label="Gophers home">
+            <span class="brand-mark" aria-hidden="true">g</span>
+            <span>gophers<span class="brand-period">.</span></span>
+          </a>
+          <div class="art-copy">
+            <span class="eyebrow">MADE FOR THE ROAD</span>
+            <h1>Your route.<br>Your rate.</h1>
+            <p>A simpler way to set your fare and get on with the day.</p>
+          </div>
+          <div class="route-art" aria-hidden="true">
+            <div class="route-stop start-stop"><span></span><i></i></div>
+            <div class="route-line"></div>
+            <div class="route-stop end-stop"><span></span></div>
+            <div class="route-card">
+              <span class="route-card-label">YOUR DAILY ROUTE</span>
+              <span class="route-card-title">Campus loop</span>
+              <span class="route-card-meta"><span class="live-dot"></span> Your fare, always clear</span>
+            </div>
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+          </div>
+          <div class="art-footer"><span>FAIR FARES. EASIER DAYS.</span><span>01 — 01</span></div>
+        </div>
+
+        <div class="auth-panel">
+          <div class="auth-topline">
+            <a class="brand brand-dark" href="index.html" aria-label="Gophers home">
+              <span class="brand-mark" aria-hidden="true">g</span>
+              <span>gophers<span class="brand-period">.</span></span>
+            </a>
+            <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+              <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+              <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg>
+            </button>
+          </div>
+
+          <div class="auth-content">
+            <span class="eyebrow auth-eyebrow" id="auth-eyebrow">DRIVER ACCOUNT</span>
+            <h2 id="auth-title">Welcome back</h2>
+            <p class="auth-subtitle" id="auth-subtitle">Sign in to manage your route and fare.</p>
+
+            <div class="auth-tabs" role="tablist" aria-label="Account access">
+              <button class="auth-tab is-active" id="signin-tab" type="button" role="tab" aria-selected="true">Sign in</button>
+              <button class="auth-tab" id="signup-tab" type="button" role="tab" aria-selected="false">Create account</button>
+            </div>
+
+            <form id="auth-form">
+              <label class="field" id="name-field" hidden>
+                <span>Your name</span>
+                <input id="full-name" name="full_name" type="text" autocomplete="name" placeholder="e.g. Tunde Adebayo" minlength="2" maxlength="80" required>
+              </label>
+              <label class="field">
+                <span>Email address</span>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="255">
+              </label>
+              <label class="field">
+                <span>Password</span>
+                <span class="password-wrap">
+                  <input id="password" name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" required minlength="8" maxlength="128">
+                  <button class="password-toggle" type="button" aria-label="Show password">Show</button>
+                </span>
+              </label>
+              <p class="form-message" id="auth-message" role="alert" aria-live="polite"></p>
+              <button class="button button-primary auth-submit" id="auth-submit" type="submit">
+                <span>Sign in</span><span class="button-arrow" aria-hidden="true">↗</span>
+              </button>
+            </form>
+
+            <p class="auth-legal">By continuing, you agree to use Gophers responsibly on and off the road.</p>
+          </div>
+          <div class="auth-bottom"><span>BUILT FOR DRIVERS</span><span>© GOPHERS 2026</span></div>
+        </div>
+      </section>
+
+      <section class="dashboard" id="dashboard-view" hidden>
+        <aside class="sidebar">
+          <a class="brand brand-dark sidebar-brand" href="index.html" aria-label="Gophers home">
+            <span class="brand-mark" aria-hidden="true">g</span>
+            <span>gophers<span class="brand-period">.</span></span>
+          </a>
+          <div class="sidebar-label">YOUR SPACE</div>
+          <nav class="side-nav" aria-label="Main navigation">
+            <a class="nav-link is-current" href="#fare-settings" aria-current="page">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"></path><circle cx="19" cy="6" r="1"></circle></svg>
+              <span>My fare</span>
+            </a>
+          </nav>
+          <div class="sidebar-spacer"></div>
+          <div class="sidebar-note">
+            <span class="note-icon" aria-hidden="true">✳</span>
+            <p>Your route, your call.<br><strong>Set a fare that works for you.</strong></p>
+          </div>
+          <button class="profile-button" id="signout-button" type="button">
+            <span class="avatar" id="avatar-initials">D</span>
+            <span class="profile-copy"><strong id="driver-name">Driver</strong><small>Driver account</small></span>
+            <span class="signout-icon" aria-hidden="true">↗</span>
+          </button>
+        </aside>
+
+        <div class="main-panel">
+          <header class="topbar">
+            <div class="breadcrumbs"><span>MY SPACE</span><span class="crumb-divider">/</span><strong>MY RATE</strong></div>
+            <div class="topbar-actions">
+              <span class="online-status"><span class="live-dot"></span> Your account</span>
+              <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+                <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+                <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg>
+              </button>
+            </div>
+          </header>
+
+          <div class="dashboard-content" id="fare-settings">
+            <div class="welcome-row">
+              <div>
+                <span class="eyebrow">YOUR FARE, YOUR WAY</span>
+                <h1 id="welcome-heading">Good to have you here.</h1>
+                <p>Set the price for your route. You can change it whenever you need.</p>
+              </div>
+              <div class="today-chip"><span class="today-dot"></span> DRIVER SPACE</div>
+            </div>
+
+            <div class="dashboard-grid">
+              <section class="settings-card" aria-labelledby="settings-title">
+                <div class="card-heading">
+                  <div class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M5 19V5m0 14h14M8 15l3-4 3 2 5-7"></path></svg>
+                  </div>
+                  <div><h2 id="settings-title">Your route &amp; fare</h2><p>A clear price makes every trip easier.</p></div>
+                </div>
+                <form id="fare-form" novalidate>
+                  <label class="field">
+                    <span>Route name</span>
+                    <input id="route-name" name="route_name" type="text" placeholder="e.g. Main Gate to Campus Core" required minlength="2" maxlength="100">
+                    <small class="field-hint">Use a route name your passengers will recognise.</small>
+                  </label>
+                  <label class="field">
+                    <span>Fare per passenger</span>
+                    <span class="money-input"><span aria-hidden="true">₦</span><input id="fare-amount" name="fare_amount" type="number" inputmode="numeric" min="1" max="100000" step="1" placeholder="200" required><span class="money-unit">NGN</span></span>
+                    <small class="field-hint">Enter the amount you charge one passenger.</small>
+                  </label>
+                  <p class="form-message" id="fare-message" role="alert" aria-live="polite"></p>
+                  <div class="form-actions">
+                    <span class="save-hint" id="save-hint">Only you can change your fare.</span>
+                    <button class="button button-primary" id="save-fare" type="submit"><span>Save fare</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+                  </div>
+                </form>
+              </section>
+
+              <aside class="preview-card" aria-labelledby="preview-title">
+                <div class="preview-topline"><span>FARE PREVIEW</span><span class="preview-spark" aria-hidden="true">✳</span></div>
+                <h2 id="preview-title">What passengers see</h2>
+                <p class="preview-description">A quick look at the route and fare you’ve set.</p>
+                <div class="ticket">
+                  <div class="ticket-brand"><span class="ticket-mark">g</span> gophers<span class="brand-period">.</span><span class="ticket-tag">DRIVER</span></div>
+                  <div class="ticket-route">
+                    <span class="ticket-route-dot"></span>
+                    <span class="ticket-route-name" id="preview-route">Your route goes here</span>
+                  </div>
+                  <div class="ticket-divider"><span></span><span></span></div>
+                  <div class="ticket-fare-label">FARE PER PASSENGER</div>
+                  <div class="ticket-fare"><span id="preview-amount">₦—</span><small>NGN</small></div>
+                  <div class="ticket-footer"><span>SET BY YOUR DRIVER</span><span class="ticket-check">✓</span></div>
+                </div>
+                <div class="preview-foot"><span class="live-dot"></span> Updates when you save</div>
+              </aside>
+            </div>
+            <footer class="dashboard-footer"><span>GOPHERS <span class="footer-dot">·</span> MADE FOR THE ROAD</span><span>YOUR ROUTE, YOUR RATE.</span></footer>
+          </div>
+        </div>
+      </section>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </body>
+</html>
