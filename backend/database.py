@@ -1,12 +1,9 @@
 import os
 from collections.abc import Generator
-
-from dotenv import load_dotenv
 from fastapi import HTTPException
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
-load_dotenv()
 
 
 class Base(DeclarativeBase):
@@ -32,7 +29,7 @@ def get_engine():
 
 def initialize_database() -> None:
     if os.getenv("DATABASE_URL"):
-        from models import Driver
+        from models import Driver,Transaction
 
         Base.metadata.create_all(bind=get_engine())
 
